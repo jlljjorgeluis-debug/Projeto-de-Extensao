@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria | Eliane Nakaoski Pilates</title>
+  <meta name="description" content="Veja fotos do estúdio e das aulas de Pilates de Eliane Nakaoski.">
+  <link rel="stylesheet" href="css/estilo.css?v=3">
+  <!-- Favicon -->
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon/favicon-512x512.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+</head>
+
+<body>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Eliane Nakaoski Pilates - página inicial">
+        <img src="logo/logo2.jpeg" alt="Logo Eliane Nakaoski Pilates" class="logo-img">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <a href="index.html">HOME</a>
+        <a href="sobrenos.html">SOBRE</a>
+        <a href="sobreopilates.html">O QUE É O PILATES?</a>
+        <a href="galeria.html" aria-current="page">GALERIA</a>
+        <a href="blog.html">BLOG</a>
+        <a href="contato.html">CONTATO</a>
+      </nav>
+
+      <div class="social-header">
+        <a href="https://www.instagram.com/pilateseliberdade" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram (abre em nova aba)">
+          <img src="imagens/instagram.png" alt="Instagram">
+        </a>
+        <a href="https://wa.me/5517981667605?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pilates" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp (abre em nova aba)">
+          <img src="imagens/whatsapp.png" alt="WhatsApp">
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="galeria" aria-labelledby="titulo-galeria">
+      <h1 id="titulo-galeria">Galeria</h1>
+      <p class="galeria-intro">Clique em uma foto para ampliar.</p>
+
+    
+      <div class="galeria-grade" id="galeria-grade">
+        <img src="imagens/sobremin.png" alt="Eliane Nakaoski, fisioterapeuta e instrutora de Pilates">
+        <img src="imagens/estudio.jpg" alt="Estúdio de Pilates">
+        <img src="imagens/exercicios.jpeg" alt="Transforme sua vida.">
+        <img src="imagens/3.jpeg" alt="Pilates aos finais de semana.">
+        <img src="imagens/elianearcopequeno.jpeg" alt="Eliane Nakaoski, com o Magic Circle, equipamento de Pilates">
+        <img src="imagens/4.jpeg" alt="Eliane Nakaoski, com a Bola Suíça, equipamento de Pilates">
+        <img src="imagens/5.jpeg" alt="Comece a semana com Pilates!">
+        <img src="imagens/8.jpeg" alt="Eliane Nakaoski, nas alças de suspensão, equipamento de Pilates">
+
+
+
+      </div>
+    </section>
+
+    <section class="social-contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Entre em contato!</h2>
+      <a href="https://www.instagram.com/pilateseliberdade" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram (abre em nova aba)">
+        <img src="imagens/instagram.png" alt="Instagram">
+      </a>
+      <a href="https://wa.me/5517981667605?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pilates" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp (abre em nova aba)">
+        <img src="imagens/whatsapp.png" alt="WhatsApp">
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Foto ampliada (controlada pelo js/galeria.js) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <p class="lightbox-contador" id="lightbox-contador"></p>
+    <button type="button" class="lightbox-botao lightbox-fechar" id="lightbox-fechar" aria-label="Fechar foto">&#10005;</button>
+    <button type="button" class="lightbox-botao lightbox-ant" id="lightbox-anterior" aria-label="Foto anterior">&#10094;</button>
+    <figure class="lightbox-figura" id="lightbox-figura">
+      <img id="lightbox-img" alt="">
+      <figcaption class="lightbox-legenda" id="lightbox-legenda"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-botao lightbox-prox" id="lightbox-proxima" aria-label="Próxima foto">&#10095;</button>
+  </div>
+
+  <footer class="rodape">
+    <p><strong>Eliane Nakaoski Pilates</strong></p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+    <p>Desenvolvido com carinho para promover saúde e bem-estar.</p>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/galeria.js"></script>
+</body>
+</html>
