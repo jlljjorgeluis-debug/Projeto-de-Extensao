@@ -1,0 +1,698 @@
+/* =====================================================
+   ESTILO GERAL DO SITE - Eliane Nakaoski Pilates
+   Usado por todas as páginas (index, sobre, galeria...)
+   ===================================================== */
+
+/* ---------- Variáveis (mude as cores aqui) ---------- */
+/* :root = guarda as configurações do site inteiro */
+:root {
+  /* Cor principal da marca: ROXO escuro, quase vinho. Usado no cabeçalho, títulos e rodapé */
+  --roxo: rgb(94, 18, 76);
+  /* Cor de fundo do site: BEGE bem clarinho, quase amarelo pastel */
+  --fundo-bege: rgba(249, 253, 222, 0.737);
+  /* Cor secundária: ROSA LILÁS, usado nas barrinhas e detalhes */
+  --rosa-lilas: rgb(181, 138, 169);
+  /* CREME: cor dos cartões onde fica o texto, quase branco */
+  --creme: rgb(253, 252, 246);
+  /* Cor da letra normal: CINZA escuro */
+  --texto: rgb(51, 51, 51);
+  /* Altura do cabeçalho no computador */
+  --altura-header: 178px;
+}
+
+/* ---------- Reset e base ---------- */
+/* * = seleciona TUDO no site. Zera margem e espaçamento que o navegador coloca sozinho */
+/* box-sizing: border-box = a borda e o padding entram dentro do tamanho, não somam a mais */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* body = o corpo inteiro do site */
+body {
+  padding-top: var(--altura-header); /* Empurra o site pra baixo pra não ficar embaixo do menu fixo */
+  font-family: Arial, sans-serif; /* Letra padrão do site */
+  background: var(--fundo-bege); /* Pinta o fundo de bege */
+  color: var(--texto); /* Cor da letra = cinza escuro */
+}
+
+/* img = todas as imagens do site */
+img { max-width: 100%; } /* Nenhuma foto pode passar de 100% da tela, não estoura */
+
+/* =====================================================
+   CABEÇALHO E MENU
+   ===================================================== */
+/* .header = a faixa roxa lá de cima, com logo e menu */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; /* Fixa no topo e deixa por cima de tudo */
+  background: var(--roxo); /* Fundo roxo */
+  backdrop-filter: blur(6px); /* Efeito de vidro embaçado atrás */
+  border-bottom: 1px solid rgba(255,255,255,0.08); /* Linha fina branca embaixo */
+  transition: box-shadow 0.35s; /* Animação suave da sombra */
+}
+
+/* .header-inner = centraliza o conteúdo do cabeçalho */
+.header-inner {
+  max-width: 1320px; margin: 0 auto; /* Largura máxima e centraliza */
+  display: flex; align-items: center; justify-content: space-between; /* Logo de um lado, menu do outro */
+  padding: 14px 28px; gap: 20px; /* Espaço dentro e entre os itens */
+}
+
+/* .logo = o link da logo */
+.logo { display: flex; align-items: center; text-decoration: none; color: #fff; } /* Tira o sublinhado do link */
+/* .logo-img = a foto redonda da logo */
+.logo-img {
+  width: 150px; height: 150px; border-radius: 50%; /* 50% = deixa redonda */
+  background: #fff; object-fit: contain; /* Foto inteira dentro do círculo, sem cortar */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25); /* Sombra embaixo */
+}
+
+/* ---------- Botões do menu (formato "pílula") ---------- */
+/* .nav = a caixinha que guarda os botões do menu */
+.nav { display: flex; align-items: center; gap: 6px; } /* Botões lado a lado com 6px de espaço */
+/* .nav a = cada botão do menu (INÍCIO, SOBRE...) */
+.nav a {
+  color: rgba(255,255,255,0.92); text-decoration: none; /* Letra branca, sem sublinhado */
+  font-size: 14px; font-weight: 700; letter-spacing: 1.2px; /* Tamanho, negrito, espaço entre letras */
+  text-transform: uppercase; /* Deixa tudo MAIÚSCULO */
+  padding: 10px 18px; border-radius: 999px; /* Formato pílula */
+  border: 1px solid transparent; /* Borda invisível pra não pular quando passar o mouse */
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s; /* Animação suave */
+}
+/* :hover = quando o mouse passa por cima */
+.nav a:hover {
+  background: rgba(255,255,255,0.14); /* Fundo branco transparente */
+  border-color: rgba(255,255,255,0.28); /* Borda aparece */
+  color: #fff; transform: translateY(-1px); /* Sobe 1px */
+}
+/* :focus-visible = quando navega com teclado TAB, aparece contorno branco pra acessibilidade */
+.nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Página atual: botão preenchido */
+.nav a[aria-current="page"] {
+  background: var(--creme); color: var(--roxo); /* Fundo creme, letra roxa */
+  border-color: var(--creme);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22); /* Sombra */
+}
+
+/* Ícones pequenos do cabeçalho */
+.social-header { display: flex; gap: 10px; align-items: center; } /* Ícones lado a lado */
+/* .social-header img = ícones do Instagram e WhatsApp lá em cima */
+.social-header img {
+  width: 40px; height: 40px; border-radius: 10px; display: block; /* Quadradinho com canto arredondado */
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  transition: transform 0.2s; /* Animação do zoom */
+}
+.social-header img:hover { transform: scale(1.12); } /* Cresce 12% quando passa o mouse */
+
+/* Botão do menu (celular) */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; /* Escondido no computador, só aparece no celular */
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.35); border-radius: 10px;
+  cursor: pointer; padding: 11px 10px; /* Mãozinha quando passa o mouse */
+}
+/* .hamburger span = cada risquinho do botão hambúrguer */
+.hamburger span { width: 24px; height: 2px; background: #fff; display: block; transition: all 0.3s; }
+
+/* @media = SE a tela for menor que 1100px (celular/tablet), faça isso aqui */
+@media (max-width: 1100px) {
+  :root { --altura-header: 118px; } /* Cabeçalho fica mais baixo no celular */
+
+  .logo-img { width: 90px; height: 90px; } /* Logo diminui */
+
+  /* .nav no celular vira uma gaveta que desce de cima */
+  .nav {
+    position: fixed; top: var(--altura-header); left: 0; right: 0;
+    background: linear-gradient(180deg, #4c0f3e 0%, #5e124c 100%); /* Roxo degradê, um pouco mais escuro que o cabeçalho */
+    border-top: 1px solid rgba(255,255,255,0.18);
+    border-radius: 0 0 24px 24px; /* Só embaixo arredondado */
+    flex-direction: column; align-items: stretch; gap: 6px; /* Botões um embaixo do outro */
+    padding: 16px 16px 22px;
+    max-height: calc(100vh - var(--altura-header)); /* Não passa da tela */
+    overflow-y: auto; /* Se tiver muito botão, rola */
+    box-shadow: 0 16px 28px rgba(40,5,32,0.35);
+    transform: translateY(-150%); opacity: 0; visibility: hidden; /* Escondido lá em cima */
+    transition: all 0.35s;
+    z-index: 999;
+  }
+  /* .nav.open = quando clica no hambúrguer, o menu desce */
+  .nav.open { transform: translateY(0); opacity: 1; visibility: visible; }
+  .nav a {
+    padding: 15px 22px; border-radius: 14px; font-size: 15px; /* Botão maior pra dedo */
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav a:hover, .nav a:active { transform: none; background: rgba(255,255,255,0.16); } /* No celular não sobe */
+  .nav a[aria-current="page"] { background: var(--creme); border-color: var(--creme); }
+
+  .hamburger { display: flex; } /* Mostra o botão hambúrguer no celular */
+  /* Transforma os 3 risquinhos em X */
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; } /* Risquinho do meio some */
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* No celular os ícones ficam só na seção "Entre em contato!" */
+  .social-header { display: none; }
+}
+
+/* =====================================================
+   CARTÕES DE CONTEÚDO (fundo creme)
+   ===================================================== */
+/* .cartao = quadradão creme onde fica o texto */
+.cartao {
+  background: var(--creme); /* Fundo creme */
+  border-radius: 32px; /* Cantos bem arredondados */
+  max-width: 900px; /* Largura máxima */
+  margin: 30px auto; /* 30px em cima/embaixo, centralizado */
+  padding: 40px; /* Espaço dentro */
+  line-height: 1.7; /* Espaço entre as linhas, deixa leitura leve */
+}
+.cartao h1 { margin-bottom: 20px; color: var(--roxo); } /* Título grande roxo */
+.cartao h2 { margin-bottom: 16px; color: var(--roxo); font-family: Georgia, serif; } /* Título médio roxo, letra serifada */
+.cartao p + p { margin-top: 14px; } /* Só dá espaço entre um parágrafo e outro, não no primeiro */
+
+@media (max-width: 800px) {
+  .cartao { margin: 15px; padding: 24px; } /* No celular o cartão fica menor e com menos padding */
+}
+
+/* =====================================================
+   CARROSSEL (página inicial)
+   ===================================================== */
+/* .carrossel = a parte das fotos grandes que passam sozinhas */
+.carrossel {
+  width: 100%; height: 120vh; /* 120% da altura da tela */
+  overflow: hidden; position: relative; /* Esconde o que passar pra fora */
+}
+/* .slides = a fila com todas as fotos lado a lado */
+.slides {
+  display: flex; height: 100%;
+  width: calc(var(--total, 4) * 100%); /* Largura = nº de fotos x 100%. Se não tiver --total, usa 4 */
+  transition: transform 0.8s ease-in-out; /* Animação de passar a foto, suave */
+}
+/* .slides img = cada foto do carrossel */
+.slides img {
+  flex: 0 0 calc(100% / var(--total, 4)); /* Cada foto ocupa 1 parte do total */
+  width: calc(100% / var(--total, 4));
+  height: 100%;
+  object-fit: cover; object-position: center top; /* Preenche sem deformar, corta o que sobrar, foca no topo */
+}
+
+@media (max-width: 800px) {
+  .carrossel { height: 50vh; } /* No celular o carrossel fica mais baixinho */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides { transition: none; } /* Se a pessoa tem enjoo com animação, desliga a animação */
+}
+
+/* =====================================================
+   ENTRE EM CONTATO (antes do rodapé)
+   ===================================================== */
+.social-contato { text-align: center; padding: 25px 0; } /* Centraliza tudo */
+.social-contato h2 {
+  color: #bbbbb9; /* CINZA clarinho */
+  font-size: 20px; font-weight: 900; /* Tamanho e bem negrito */
+  text-transform: uppercase; letter-spacing: 1.5px; /* MAIÚSCULO com espaço entre letras */
+  margin-bottom: 30px;
+}
+.social-contato a { display: inline-block; margin: 0 15px; text-decoration: none; } /* Links lado a lado */
+.social-contato img {
+  width: 70px; height: 70px; border-radius: 18px; vertical-align: middle; /* Ícone grande */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s;
+}
+.social-contato img:hover { transform: scale(1.1); } /* Cresce 10% com o mouse */
+
+/* =====================================================
+   RODAPÉ
+   ===================================================== */
+/* .rodape = a faixa roxa lá embaixo do site */
+.rodape {
+  background: var(--roxo); color: #fff; text-align: center; /* Fundo roxo, letra branca, centralizado */
+  padding: 30px 20px; margin-top: 60px; /* Espaço dentro e espaço do conteúdo de cima */
+}
+.rodape p { margin: 5px 0; font-size: 14px; opacity: 0.9; } /* Parágrafo do rodapé, um pouco transparente */
+.rodape strong { font-size: 16px; } /* Negrito do rodapé um pouco maior */
+
+/* =====================================================
+   PÁGINA SOBRE NÓS (cartão com foto + história)
+   ===================================================== */
+.historia { padding: 30px 20px; display: flex; justify-content: center; } /* Centraliza o cartão */
+
+/* .historia-card = cartão branco com foto e texto lado a lado */
+.historia-card {
+  background: #fff; /* Fundo BRANCO */
+  max-width: 1100px; width: 100%;
+  border-radius: 22px;
+  border: 1px solid #f0ede0; /* Borda BEGE clarinha */
+  box-shadow: 0 0 0 10px #fcfaf0, 0 15px 40px rgba(0,0,0,0.06); /* Efeito de moldura dupla + sombra */
+  display: flex; overflow: hidden; /* Foto e texto lado a lado, esconde o que passar */
+}
+
+/* .historia-foto = coluna da foto */
+.historia-foto { width: 45%; position: relative; background: #f7f3e8; } /* 45% da largura, fundo bege */
+/* img dentro da foto */
+.historia-foto img {
+  position: absolute; inset: 0; /* Preenche toda a coluna */
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center; /* Preenche sem deformar, foca no rosto */
+  display: block;
+}
+
+/* .historia-texto = coluna do texto */
+.historia-texto { width: 55%; padding: 45px 40px; } /* 55% da largura */
+
+/* .historia-etiqueta = palavrinha pequena em cima do título, tipo "SOBRE NÓS" */
+.historia-etiqueta {
+  color: #8a5a7e; font-size: 12px; font-weight: bold; /* ROXO acinzentado */
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+}
+.historia-texto h1 {
+  color: var(--roxo); font-size: 28px; line-height: 1.2;
+  font-family: Georgia, serif; /* Letra serifada */
+}
+/* .historia-frase = frase em itálico embaixo do título */
+.historia-frase {
+  color: var(--roxo); font-size: 18px; font-style: italic;
+  margin: 10px 0 20px 0; font-family: Georgia, serif;
+}
+/* .divisor = barrinha roxa embaixo do título */
+.divisor { width: 60px; height: 4px; background: var(--roxo); border-radius: 10px; margin-bottom: 25px; }
+
+.historia-texto p { color: #4a4a4a; font-size: 15.5px; line-height: 1.7; margin-bottom: 16px; } /* Texto cinza escuro */
+.historia-texto p strong { color: var(--roxo); } /* Negrito fica roxo */
+/* .destaque = caixinha de frase importante */
+.historia-texto .destaque {
+  background: #f7f3e8; border-left: 4px solid var(--roxo); /* Fundo bege, borda roxa na esquerda */
+  padding: 15px 18px; border-radius: 0 12px 12px 0;
+  margin: 25px 0; font-style: italic; color: var(--roxo); font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .historia-card { flex-direction: column; } /* No celular vira coluna: foto em cima, texto embaixo */
+  .historia-foto, .historia-texto { width: 100%; } /* Cada um ocupa 100% */
+  .historia-foto { height: 450px; } /* Foto com 450px de altura */
+  .historia-texto { padding: 30px 24px; }
+}
+
+/* =====================================================
+   PÁGINA "O QUE É O PILATES?"
+   ===================================================== */
+.pilates {
+  background: var(--creme);
+  border-radius: 32px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 40px 30px;
+  line-height: 1.8; /* Mais espaço entre linhas pra leitura */
+}
+
+.pilates-topo { text-align: center; margin-bottom: 40px; } /* Topo centralizado */
+.pilates-topo h1 {
+  color: var(--roxo); font-size: 42px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+/* ::after = cria um elemento depois do título, sem precisar escrever no HTML. Aqui é a barrinha */
+.pilates-topo h1::after {
+  content: ''; display: block;
+  width: 80px; height: 5px; background: var(--rosa-lilas); /* Barrinha rosa lilás */
+  margin: 15px auto 0 auto; border-radius: 3px;
+}
+
+/* .pilates-intro = caixinha de introdução */
+.pilates-intro {
+  background: #f6eef4; /* ROSA bem clarinho */
+  border-left: 6px solid var(--roxo); /* Borda roxa grossa na esquerda */
+  padding: 25px 30px; border-radius: 10px;
+  font-size: 18px; margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Títulos das seções */
+.pilates h2 {
+  color: var(--roxo); font-size: 28px;
+  margin: 40px 0 20px 0;
+  display: flex; align-items: center; gap: 12px; /* Título e barrinha lado a lado */
+}
+/* ::before = cria um elemento antes do título. Aqui é a barrinha vertical */
+.pilates h2::before {
+  content: ''; width: 8px; height: 28px;
+  background: var(--rosa-lilas); border-radius: 4px; /* Barrinha rosa lilás vertical */
+}
+
+/* Cards "Como funciona" */
+.pilates-cards {
+  list-style: none; /* Tira a bolinha da lista */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Grade que se ajusta: cabe quantos cartões couberem, mínimo 220px */
+  gap: 20px; margin-top: 20px;
+}
+.pilates-card {
+  background: #fff; border: 1px solid #e8e8e0; /* Fundo branco, borda bege */
+  border-radius: 15px; padding: 25px 20px;
+  transition: all 0.3s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+.pilates-card:hover {
+  transform: translateY(-5px); /* Sobe 5px */
+  box-shadow: 0 10px 25px rgba(94,18,76,0.15); /* Sombra roxa */
+  border-color: var(--roxo);
+}
+.pilates-card h3 { color: var(--roxo); font-size: 17px; margin-bottom: 8px; }
+
+/* Lista de benefícios */
+.pilates-beneficios {
+  list-style: none;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 15px; /* 2 colunas */
+}
+.pilates-beneficios li {
+  background: #f6eef4; padding: 15px 18px 15px 55px; /* Espaço maior na esquerda pra caber a bolinha */
+  border-radius: 10px; position: relative; font-size: 16px;
+}
+/* ::before cria a bolinha com o check ✓ */
+.pilates-beneficios li::before {
+  content: '✓';
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%); /* Centraliza verticalmente */
+  background: var(--roxo); color: #fff;
+  width: 26px; height: 26px; border-radius: 50%; /* Bolinha */
+  text-align: center; line-height: 26px; font-weight: bold;
+}
+
+/* Quem pode praticar */
+.pilates-quem {
+  background: var(--roxo); color: #fff; /* Faixa roxa com letra branca */
+  padding: 35px; border-radius: 20px;
+  margin-top: 50px; text-align: center;
+}
+.pilates .pilates-quem h2 { color: #fff; justify-content: center; margin-top: 0; } /* Título branco e centralizado */
+.pilates .pilates-quem h2::before { background: #fff; } /* Barrinha branca */
+.pilates-quem p { font-size: 18px; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+
+@media (max-width: 800px) {
+  .pilates { margin: 15px; padding: 28px 20px; }
+  .pilates-topo h1 { font-size: 30px; }
+  .pilates-beneficios { grid-template-columns: 1fr; } /* Benefícios viram 1 coluna no celular */
+  .pilates-quem { padding: 25px 20px; }
+}
+
+/* =====================================================
+   PÁGINA GALERIA (grade de fotos + ampliação)
+   ===================================================== */
+.galeria {
+  background: var(--creme);
+  border-radius: 32px;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 40px;
+}
+.galeria h1 {
+  text-align: center; color: var(--roxo);
+  font-family: Georgia, serif; font-size: 36px; margin-bottom: 8px;
+}
+.galeria-intro { text-align: center; color: #777; margin-bottom: 30px; } /* Texto CINZA */
+
+/* A grade se ajusta sozinha: quantas fotos você colocar, ela organiza */
+.galeria-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Quantas fotos couberem por linha */
+  gap: 16px;
+}
+.galeria-grade img {
+  width: 100%; aspect-ratio: 1 / 1; /* Foto quadrada */
+  object-fit: cover; object-position: center top; /* Preenche sem deformar */
+  display: block; background: #eee; /* Fundo CINZA claro enquanto carrega */
+  border-radius: 16px;
+  transition: transform 0.35s;
+}
+/* .galeria-item = o botão que envolve cada foto, pra clicar e ampliar */
+.galeria-item {
+  padding: 0; border: none; background: none;
+  display: block; cursor: zoom-in; /* Mouse vira lupinha */
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.galeria-item:hover img { transform: scale(1.06); } /* Zoom na foto */
+.galeria-item:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; } /* Contorno pra teclado */
+
+/* ---------- Foto ampliada ---------- */
+/* .lightbox = tela preta que abre quando clica na foto */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000; /* Ocupa a tela toda, por cima de tudo */
+  background: rgba(0,0,0,0.92); /* PRETO quase total */
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lightbox[hidden] { display: none; } /* Quando tem hidden, não mostra */
+body.lightbox-aberto { overflow: hidden; } /* Trava a rolagem do site quando a foto tá aberta */
+
+.lightbox-figura {
+  margin: 0; max-width: min(1100px, 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; /* Foto em cima, legenda embaixo */
+}
+.lightbox-figura img {
+  max-width: 100%; max-height: 78vh; /* Não passa de 78% da altura da tela */
+  object-fit: contain; border-radius: 8px;
+}
+.lightbox-legenda { color: #fff; text-align: center; font-size: 15px; min-height: 1em; } /* Legenda branca */
+.lightbox-contador {
+  position: absolute; top: 24px; left: 24px;
+  color: #ddd; font-size: 14px; letter-spacing: 1px; /* "1 / 20" */
+}
+
+/* .lightbox-botao = botões redondos de fechar, voltar e avançar */
+.lightbox-botao {
+  position: absolute; border: none; border-radius: 50%; /* Redondo */
+  width: 50px; height: 50px; font-size: 22px; cursor: pointer;
+  background: rgba(255,255,255,0.95); color: var(--roxo); /* Fundo branco, seta roxa */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: background 0.3s, color 0.3s;
+}
+.lightbox-botao:hover { background: var(--roxo); color: #fff; } /* Vira roxo com seta branca */
+.lightbox-botao:focus-visible { outline: 3px solid var(--rosa-lilas); outline-offset: 3px; }
+.lightbox-fechar { top: 16px; right: 16px; } /* Botão X no canto superior direito */
+.lightbox-ant { left: 16px; top: 50%; margin-top: -25px; } /* Botão voltar, esquerda, no meio */
+.lightbox-prox { right: 16px; top: 50%; margin-top: -25px; } /* Botão avançar, direita, no meio */
+
+@media (max-width: 800px) {
+  .galeria { margin: 15px; padding: 20px; }
+  .galeria h1 { font-size: 28px; }
+  .galeria-grade { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; } /* Fotos menores no celular */
+  .lightbox-botao { width: 42px; height: 42px; font-size: 18px; }
+  .lightbox-ant { margin-top: -21px; }
+  .lightbox-prox { margin-top: -21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria-grade img { transition: none; } /* Desliga animação pra quem tem enjoo */
+}
+
+/* =====================================================
+   PÁGINA CONTATO
+   ===================================================== */
+.contato { display: flex; justify-content: center; margin: 60px 0; padding: 0 20px; } /* Centraliza o cartão */
+
+/* .contato-card = cartão branco do contato */
+.contato-card {
+  background: #fff;
+  width: 480px; max-width: 100%;
+  padding: 45px 30px;
+  border-radius: 20px; text-align: center;
+  border: 1px solid #f0ede0;
+  box-shadow: 0 0 0 8px #fcfaf0, 0 10px 30px rgba(0,0,0,0.08); /* Moldura dupla */
+}
+.contato-card h1 {
+  color: var(--roxo); font-size: 28px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin: 0 0 12px 0;
+}
+/* .contato-linha = barrinha rosa embaixo do título */
+.contato-linha {
+  width: 50px; height: 4px; background: #b58aa9; /* ROSA acinzentado */
+  margin: 0 auto 35px auto; border-radius: 10px;
+}
+.contato-icones { display: flex; justify-content: center; gap: 35px; } /* Ícones lado a lado */
+.contato-icones a {
+  width: 90px; height: 90px; border-radius: 22px; /* Botão quadrado */
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.contato-icones a:hover { transform: scale(1.08); } /* Cresce 8% */
+.contato-icones a:focus-visible { outline: 3px solid var(--roxo); outline-offset: 4px; }
+.contato-icones img { width: 100%; height: 100%; border-radius: 22px; }
+
+@media (max-width: 800px) {
+  .contato { margin: 30px 0; }
+  .contato-card { padding: 35px 20px; }
+  .contato-card h1 { font-size: 24px; }
+  .contato-icones { gap: 25px; }
+  .contato-icones a { width: 76px; height: 76px; } /* Botão menor no celular */
+}
+
+/* =====================================================
+   PÁGINA BLOG
+   ===================================================== */
+/* html = a página inteira */
+html { scroll-behavior: smooth; } /* Quando clica num link, desce suave, não pula */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } } /* Se a pessoa tem enjoo, desliga o suave */
+
+/* ---------- Abertura e índice ---------- */
+/* .blog-intro = cartão de abertura do blog */
+.blog-intro {
+  background: var(--creme); border-radius: 32px;
+  max-width: 900px; margin: 30px auto; padding: 40px;
+  scroll-margin-top: calc(var(--altura-header) + 20px); /* Quando pula pra cá, não fica embaixo do menu */
+}
+.blog-intro h1 {
+  text-align: center; color: var(--roxo);
+  font-family: Georgia, serif; font-size: 40px; margin-bottom: 8px;
+}
+.blog-intro > p { text-align: center; color: #666; margin-bottom: 30px; } /* > p = só o parágrafo direto, não os de dentro dos cartões */
+
+/* .blog-indice = a lista de cartões do índice */
+.blog-indice { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+/* .blog-indice a = cada cartão clicável do índice */
+.blog-indice a {
+  display: block; height: 100%; text-decoration: none;
+  background: #fff; border: 1px solid #e8e8e0; border-radius: 15px;
+  padding: 18px 20px; color: var(--texto);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.blog-indice a:hover, .blog-indice a:focus-visible {
+  transform: translateY(-4px); border-color: var(--roxo); /* Sobe e borda fica roxa */
+  box-shadow: 0 10px 25px rgba(94,18,76,0.15);
+}
+/* small = palavrinha pequena em cima, tipo "DICA" */
+.blog-indice small {
+  display: block; color: #8a5a7e; font-size: 12px; font-weight: bold;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.blog-indice strong { display: block; color: var(--roxo); font-size: 17px; line-height: 1.3; } /* Título do cartão */
+.blog-indice span { display: block; margin-top: 8px; font-size: 14px; color: #777; } /* Descriçãozinha */
+
+/* ---------- Artigo ---------- */
+/* .blog-artigo = cada artigo do blog */
+.blog-artigo {
+  background: var(--creme); border-radius: 32px;
+  max-width: 900px; margin: 30px auto; padding: 40px;
+  line-height: 1.8; color: #444; /* Texto CINZA escuro */
+  scroll-margin-top: calc(var(--altura-header) + 20px);
+}
+.blog-etiqueta {
+  color: #8a5a7e; font-size: 12px; font-weight: bold;
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+}
+.blog-artigo h2 {
+  color: var(--roxo); font-family: Georgia, serif;
+  font-size: 30px; line-height: 1.25; margin-bottom: 12px;
+}
+.blog-subtitulo { font-style: italic; color: var(--roxo); font-size: 18px; } /* Subtítulo em itálico roxo */
+.blog-divisor { width: 60px; height: 4px; background: var(--roxo); border-radius: 10px; margin: 18px 0 24px; } /* Barrinha roxa */
+
+.blog-artigo h3 {
+  color: var(--roxo); font-size: 22px; line-height: 1.3;
+  margin: 38px 0 12px; padding-left: 14px;
+  border-left: 5px solid var(--rosa-lilas); /* Borda rosa lilás na esquerda */
+}
+.blog-artigo h4 { color: var(--roxo); font-size: 17px; margin: 20px 0 2px; }
+.blog-artigo p { margin-bottom: 14px; } /* Espaço entre parágrafos */
+.blog-artigo strong { color: #4c0f3e; } /* Negrito ROXO bem escuro */
+
+/* ul = lista sem bolinha */
+.blog-artigo ul { list-style: none; margin: 4px 0 18px; padding: 0; }
+/* li = cada item da lista */
+.blog-artigo li {
+  position: relative; background: #f6eef4; border-radius: 10px; /* Fundo rosa clarinho */
+  padding: 10px 14px 10px 48px; margin-bottom: 8px; /* Espaço na esquerda pra bolinha */
+}
+/* ::before cria a bolinha com check ✓ */
+.blog-artigo li::before {
+  content: '✓'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--roxo); color: #fff;
+  text-align: center; line-height: 22px; font-size: 13px; font-weight: bold;
+}
+
+/* .blog-destaque = caixinha de frase importante */
+.blog-destaque {
+  background: #f7f3e8; border-left: 4px solid var(--roxo); /* Fundo bege, borda roxa */
+  padding: 15px 18px; border-radius: 0 12px 12px 0;
+  margin: 26px 0 14px; font-style: italic; color: var(--roxo);
+}
+/* .blog-aviso = caixinha de aviso */
+.blog-aviso {
+  background: #f3eaf1; border-left: 4px solid var(--rosa-lilas); /* Fundo rosa clarinho, borda rosa lilás */
+  padding: 14px 18px; border-radius: 0 12px 12px 0;
+  margin-top: 26px; font-size: 15px;
+}
+
+/* ---------- Fotos e vídeos (2 + 2 em cada artigo) ---------- */
+/* .blog-midia = grade com 2 colunas pra foto e vídeo */
+.blog-midia { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0 8px; }
+/* figure = moldura da foto/vídeo */
+.blog-midia figure {
+  margin: 0; border-radius: 16px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: #e9e7dc; /* Proporção 4x3, fundo bege */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.blog-midia img, .blog-midia video { width: 100%; height: 100%; display: block; }
+.blog-midia img { object-fit: contain; background: #e9e7dc; } /* Foto inteira, sem cortar */
+.blog-midia video { object-fit: contain; background: #000; } /* Vídeo com fundo PRETO */
+
+/* Vídeos sem som: esconde o botão e o controle de volume */
+.blog-video::-webkit-media-controls-mute-button,
+.blog-video::-webkit-media-controls-volume-slider,
+.blog-video::-webkit-media-controls-volume-control-container { display: none; }
+
+/* .blog-voltar = link "Voltar para o blog" */
+.blog-voltar {
+  display: inline-block; margin-top: 22px;
+  color: var(--roxo); font-weight: bold; text-decoration: none;
+}
+.blog-voltar:hover { text-decoration: underline; } /* Sublinha quando passa o mouse */
+
+@media (max-width: 800px) {
+  .blog-intro, .blog-artigo { margin: 15px; padding: 26px 20px; }
+  .blog-intro h1 { font-size: 32px; }
+  .blog-artigo h2 { font-size: 24px; }
+  .blog-artigo h3 { font-size: 19px; }
+}
+@media (max-width: 600px) {
+  .blog-midia { grid-template-columns: 1fr; } /* No celular pequeno, foto e vídeo ficam um embaixo do outro */
+}
+
+/* =====================================================
+   CONTATO - LOCALIZAÇÃO (mapa)
+   ===================================================== */
+.localizacao {
+  background: var(--creme); border-radius: 32px;
+  max-width: 900px; margin: 30px auto 60px; padding: 40px;
+  text-align: center;
+}
+.localizacao h2 {
+  color: var(--roxo); font-family: Georgia, serif;
+  font-size: 30px; margin-bottom: 10px;
+}
+.localizacao-endereco { color: #555; line-height: 1.7; margin-bottom: 24px; } /* Endereço cinza */
+
+/* .localizacao-mapa = moldura do mapa */
+.localizacao-mapa {
+  border-radius: 20px; overflow: hidden; /* Corta as pontas do mapa pra ficar arredondado */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  background: #e9e7dc; /* Fundo bege enquanto carrega */
+}
+.localizacao-mapa iframe { display: block; width: 100%; height: 400px; border: 0; } /* iframe = o mapa do Google */
+
+/* .localizacao-botao = botão "Como Chegar" */
+.localizacao-botao {
+  display: inline-block; margin-top: 22px;
+  background: var(--roxo); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 12px 26px; border-radius: 999px; /* Formato pílula */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.25s, background 0.25s;
+}
+.localizacao-botao:hover { background: #4c0f3e; transform: translateY(-2px); } /* Fica roxo mais escuro e sobe */
+.localizacao-botao:focus-visible { outline: 3px solid var(--rosa-lilas); outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .localizacao { margin: 15px 15px 40px; padding: 26px 18px; }
+  .localizacao h2 { font-size: 24px; }
+  .localizacao-mapa iframe { height: 300px; } /* Mapa mais baixo no celular */
+}
